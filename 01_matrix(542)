@@ -1,0 +1,61 @@
+class Solution {
+    public int[][] updateMatrix(int[][] mat) {
+        // [0 0 0 0 0]
+        // [0 1 1 1 1]
+        // [1 1 1 1 1]
+        // [1 1 0 1 1]
+        // [1 1 1 1 1]
+        // <11 12 13 14 20 22 31 34 42><21 23 24 30 34 41><40 44>  
+        List<List<Integer>> queue=new ArrayList<>();
+        int[][] ret=new int[mat.length][mat[0].length];
+        for(int i=0;i<mat.length;i++)
+        {
+            for(int j=0;j<mat[0].length;j++)
+            {
+                if(mat[i][j]==1)
+                {
+                    if((i>0&&mat[i-1][j]==0)||(i<mat.length-1&&mat[i+1][j]==0)||(j>0&&mat[i][j-1]==0)||(j<mat[0].length-1&&mat[i][j+1]==0))
+                    {
+                        ret[i][j]=1;
+                        queue.add(Arrays.asList(i,j));
+                    }
+                }
+            }
+        }
+        for(int i=0;i<queue.size();i++)
+            mat[queue.get(i).get(0)][queue.get(i).get(1)]=0;
+        int i=0,count=0;
+        while(i<=queue.size()-1)
+        {
+            count++;
+            int temp=queue.size()-1;
+            while(i<=temp)
+            {
+                int a=queue.get(i).get(0),b=queue.get(i).get(1);
+                if(a>0&&mat[a-1][b]==1)
+                {
+                    mat[a-1][b]=0;
+                    queue.add(Arrays.asList(a-1,b));
+                }
+                if(a<mat.length-1&&mat[a+1][b]==1)
+                {
+                    mat[a+1][b]=0;
+                    queue.add(Arrays.asList(a+1,b));
+                }
+                if(b>0&&mat[a][b-1]==1)
+                {
+                    mat[a][b-1]=0;
+                    queue.add(Arrays.asList(a,b-1));
+                }
+                if(b<mat[0].length-1&&mat[a][b+1]==1)
+                {
+                    mat[a][b+1]=0;
+                    queue.add(Arrays.asList(a,b+1));
+                }
+                ret[a][b]=count;
+                i++;
+            }
+        }
+        return ret;
+    }
+}
