@@ -1,0 +1,51 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        //-4 -3 -2 -1 0 1
+        Arrays.sort(nums);
+        List<Integer> list=new ArrayList<>();
+        if(nums.length<=6)
+        {
+            for(int i=0;i<nums.length;i++)
+               list.add(nums[i]);
+        }
+        else
+        {
+            for(int i=0;i<3;i++)
+                list.add(nums[i]);
+            for(int i=nums.length-3;i<nums.length;i++)
+                list.add(nums[i]);
+        }
+        int[] arr=new int[list.size()];
+        for(int i=0;i<list.size();i++)
+           arr[i]=list.get(i);
+        long ret=-1;
+        for(int i=0;i<arr.length-2;i++)
+        {
+            for(int j=i+1;j<arr.length-1;j++)
+            {
+                for(int k=j+1;k<arr.length;k++)
+                {
+                    long temp=(-100000L)*arr[j]*arr[k];
+                    if(temp>ret)
+                       ret=temp;
+                    temp=(100000L)*arr[j]*arr[k];
+                    if(temp>ret)
+                       ret=temp;
+                    temp=arr[i]*(-100000L)*arr[k];
+                    if(temp>ret)
+                       ret=temp;
+                    temp=arr[i]*(100000L)*arr[k];
+                    if(temp>ret)
+                       ret=temp;
+                    temp=arr[i]*arr[j]*(-100000L);
+                    if(temp>ret)
+                       ret=temp;
+                    temp=arr[i]*arr[j]*(100000L);
+                    if(temp>ret)
+                       ret=temp;
+                }
+            }
+        }
+        return ret;
+    }
+}
